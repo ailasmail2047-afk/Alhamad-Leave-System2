@@ -1,0 +1,6 @@
+{
+  "name": "الحمد للتأمين العام",
+  "description": "منظومة متكاملة لإصدار وإدارة وثائق التأمين العام وتأمين السيارات والملاحق والتعويضات وإعادة التأمين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
