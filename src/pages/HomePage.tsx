@@ -71,7 +71,7 @@ export const HomePage: React.FC = () => {
       icon: <FileCheck2 className="w-5 h-5 text-[#0f4c81] dark:text-sky-400" />,
       onClick: () => navigate('apps'),
     },
-    {
+    window.location.protocol !== 'file:' && {
       title: 'تنزيل البرنامج بالكامل (ZIP)',
       desc: 'تحميل ملفات البرنامج بالكامل (الكود المصدري ونماذج التأمين والإعدادات) بصيغة ZIP',
       icon: <FolderArchive className="w-5 h-5 text-[#0f4c81] dark:text-sky-400" />,
@@ -128,14 +128,16 @@ export const HomePage: React.FC = () => {
           </button>
         </div>
 
-        <a
-          href="/downloads/alhamad-insurance-app.zip"
-          download="alhamad-insurance-app.zip"
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors whitespace-nowrap cursor-pointer"
-        >
-          <FolderArchive className="w-4 h-4" />
-          <span>تنزيل ملف البرنامج بالكامل (ZIP)</span>
-        </a>
+        {window.location.protocol !== 'file:' && (
+          <a
+            href="/downloads/alhamad-insurance-app.zip"
+            download="alhamad-insurance-app.zip"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <FolderArchive className="w-4 h-4" />
+            <span>تنزيل ملف البرنامج بالكامل (ZIP)</span>
+          </a>
+        )}
       </div>
 
       {activeTab === 'apps' ? (

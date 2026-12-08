@@ -154,14 +154,16 @@ export const AuthScreen: React.FC = () => {
           <p>نسيت كلمة المرور؟ تواصل مع مدير النظام لإعادة تعيينها.</p>
           <div className="pt-2 space-y-2">
             <PWAInstallButton variant="auth" />
-            <a
-              href="/downloads/alhamad-insurance-app.zip"
-              download="alhamad-insurance-app.zip"
-              className="w-full flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <FolderArchive className="w-3.5 h-3.5 text-[#0f4c81] dark:text-sky-400" />
-              <span>تنزيل ملف البرنامج بالكامل (ZIP)</span>
-            </a>
+            {window.location.protocol !== 'file:' && (
+              <a
+                href="/downloads/alhamad-insurance-app.zip"
+                download="alhamad-insurance-app.zip"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <FolderArchive className="w-3.5 h-3.5 text-[#0f4c81] dark:text-sky-400" />
+                <span>تنزيل ملف البرنامج بالكامل (ZIP)</span>
+              </a>
+            )}
           </div>
         </div>
       </div>

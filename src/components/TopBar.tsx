@@ -81,15 +81,17 @@ export const TopBar: React.FC<{ onOpenMobile: () => void }> = ({ onOpenMobile })
 
         <div className="flex items-center gap-2 shrink-0">
           <PWAInstallButton />
-          <a
-            href="/downloads/alhamad-insurance-app.zip"
-            download="alhamad-insurance-app.zip"
-            title="تنزيل ملف البرنامج بالكامل بصيغة ZIP"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <FolderArchive className="w-3.5 h-3.5 text-[#0f4c81] dark:text-sky-400" />
-            <span className="hidden md:inline">تنزيل البرنامج ZIP</span>
-          </a>
+          {window.location.protocol !== 'file:' && (
+            <a
+              href="/downloads/alhamad-insurance-app.zip"
+              download="alhamad-insurance-app.zip"
+              title="تنزيل ملف البرنامج بالكامل بصيغة ZIP"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <FolderArchive className="w-3.5 h-3.5 text-[#0f4c81] dark:text-sky-400" />
+              <span className="hidden md:inline">تنزيل البرنامج ZIP</span>
+            </a>
+          )}
           <button
             type="button"
             onClick={toggleTheme}
